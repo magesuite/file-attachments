@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace MageSuite\FileAttachments\Test\Integration\Controller\Attachment;
 
 class DownloadTest extends \Magento\TestFramework\TestCase\AbstractController
@@ -21,7 +23,7 @@ class DownloadTest extends \Magento\TestFramework\TestCase\AbstractController
      * @magentoAppIsolation enabled
      * @magentoDataFixture MageSuite_FileAttachments::Test/Integration/_files/attachment.php
      */
-    public function testItAllowDownloadFileForMatchingAttachment()
+    public function testItAllowDownloadFileForMatchingAttachment(): void
     {
         $attachmentId = $this->registry->registry('first_attachment_id');
 
@@ -29,6 +31,7 @@ class DownloadTest extends \Magento\TestFramework\TestCase\AbstractController
 
         $uri = sprintf('file_attachments/attachment/download/file/%s/id/%s', $fileNameHash, $attachmentId);
 
+        $this->expectOutputRegex('/^\xFF\xD8\xFF/');
         $this->dispatch($uri);
 
         $this->assertEquals(200, $this->getResponse()->getStatusCode());
@@ -41,7 +44,7 @@ class DownloadTest extends \Magento\TestFramework\TestCase\AbstractController
      * @magentoAppIsolation enabled
      * @magentoDataFixture MageSuite_FileAttachments::Test/Integration/_files/attachment.php
      */
-    public function testAttachmentForLoggedInUserCannotBeDownloadedByUnauthorizedCustomer()
+    public function testAttachmentForLoggedInUserCannotBeDownloadedByUnauthorizedCustomer(): void
     {
         $attachmentId = $this->registry->registry('third_attachment_id');
 
@@ -61,7 +64,7 @@ class DownloadTest extends \Magento\TestFramework\TestCase\AbstractController
      * @magentoDbIsolation enabled
      * @magentoAppIsolation enabled
      */
-    public function testItDoNotAllowDownloadFileForNotExistingAttachment()
+    public function testItDoNotAllowDownloadFileForNotExistingAttachment(): void
     {
         $fileNameHash = '34ca77f4a5f4e11480e874b1fa2dc176ce239ba1af539ddeb2f4f9c4c8b6a4b3';
 
@@ -80,7 +83,7 @@ class DownloadTest extends \Magento\TestFramework\TestCase\AbstractController
      * @magentoAppIsolation enabled
      * @magentoDataFixture MageSuite_FileAttachments::Test/Integration/_files/attachment.php
      */
-    public function testItDoNotAllowDownloadFileForWrongPostParams()
+    public function testItDoNotAllowDownloadFileForWrongPostParams(): void
     {
         $attachmentId = $this->registry->registry('first_attachment_id');
 
